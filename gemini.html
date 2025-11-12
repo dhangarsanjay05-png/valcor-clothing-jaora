@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valcor Clothing - Jaora</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* Global Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6A1B9A; /* Dark Purple */
+            --secondary-color: #9C27B0; /* Brighter Purple */
+            --background-color: #121212; /* Dark Black */
+            --text-color: #FFFFFF;
+            --card-bg: #1E1E1E; /* Slightly lighter black for cards */
+            --rating-color: #FFD700; /* Gold/Yellow for rating */
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- 🟣 Navbar Styles --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background-color: var(--card-bg);
+            border-bottom: 3px solid var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 30px; /* Adjust as needed */
+            margin-right: 10px;
+        }
+
+        .navbar h1 {
+            font-size: 1.8em;
+            color: var(--secondary-color);
+        }
+
+        /* 3 Dots Menu */
+        .nav-menu {
+            position: relative;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.5em;
+            cursor: pointer;
+            display: block;
+        }
+
+        .nav-links {
+            list-style: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: var(--card-bg);
+            border: 1px solid var(--primary-color);
+            min-width: 220px;
+            padding: 5px 0;
+            display: none; 
+            z-index: 999;
+            border-radius: 5px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links.active {
+            display: block;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--text-color);
+            padding: 10px 15px;
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+        .nav-links li a:hover {
+            background-color: var(--primary-color);
+        }
+
+        /* --- 👕 Products Section --- */
+        .products-section {
+            padding: 30px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(106, 27, 154, 0.5);
+        }
+
+        .product-title {
+            color: var(--secondary-color);
+            margin-top: 15px;
+            font-size: 1.5em;
+        }
+
+        .product-description {
+            color: #CCC;
+            margin: 5px 0 10px 0;
+            font-size: 0.95em;
+        }
+
+        .price {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: var(--text-color);
+            margin: 10px 0;
+        }
+
+        .rating {
+            color: var(--rating-color);
+            margin-bottom: 10px;
+        }
+
+        .rating span {
+            color: var(--text-color);
+            font-weight: bold;
+            margin-left: 5px;
+        }
+
+        .order-button, .whatsapp-order-btn {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            width: 100%;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .order-button:active, .whatsapp-order-btn:active {
+            transform: scale(0.98);
+        }
+
+        .order-button:hover, .whatsapp-order-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        /* --- 🖼️ Image Carousel Styles --- */
+        .image-carousel-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .image-carousel {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .image-carousel img {
+            width: 100%;
+            height: 350px; 
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .carousel-nav button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: var(--text-color);
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 1.2em;
+            border-radius: 50%;
+            transition: background-color 0.2s;
+        }
+
+        .carousel-nav button:hover {
+             background: rgba(156, 39, 176, 0.8); /* secondary-color hover */
+        }
+
+        .carousel-nav .prev-btn {
+            left: 10px;
+        }
+
+        .carousel-nav .next-btn {
+            right: 10px;
+        }
+
+        /* --- 🛒 Modal (Order Form) Styles --- */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px); /* Smooth effect */
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 10% auto; 
+            padding: 30px;
+            border: 1px solid var(--primary-color);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px; 
+            position: relative;
+            box-shadow: 0 5px 20px rgba(106, 27, 154, 0.7);
+        }
+
+        .close-button {
+            color: #AAA;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+
+        .close-button:hover {
+            color: var(--secondary-color);
+        }
+
+        .modal-content h2 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #444;
+            border-radius: 5px;
+            background-color: #333;
+            color: var(--text-color);
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+        }
+
+        .total-price-display {
+            text-align: right;
+            font-size: 1.2em;
+            color: var(--rating-color);
+            margin-top: 15px;
+        }
+        
+        /* City Input Readonly Style */
+        #city {
+            background-color: #555;
+            color: #DDD;
+            cursor: not-allowed;
+            font-weight: bold;
+        }
+
+        /* --- 📷 Footer Styles --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--card-bg);
+            margin-top: 30px;
+            border-top: 3px solid var(--primary-color);
+        }
+
+        .instagram-footer-link {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        .instagram-footer-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- 📱 Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px 3%;
+            }
+            
+            .navbar h1 {
+                font-size: 1.5em;
+            }
+            
+            .products-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-card {
+                padding: 15px;
+            }
+
+            .image-carousel img {
+                height: 300px;
+            }
+
+            .modal-content {
+                margin: 5% auto;
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-area">
+            <h1>VALCOR CLOTHING</h1>
+        </div>
+        
+        <nav class="nav-menu">
+            <button class="menu-toggle" aria-label="Menu">
+                <i class="fas fa-ellipsis-v"></i>
+            </button>
+            <ul class="nav-links">
+                <li><a href="https://www.instagram.com/valcorclothesjaora?igsh=YmJzeW1zZTdxZHhr" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+                <li id="return-order-btn"><a href="#"><i class="fas fa-undo-alt"></i> Return Order</a></li>
+                <li><a href="#"><i class="fas fa-city"></i> Only Delivery in Jaora City</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="products-section">
+        
+        <div class="product-card" data-product-id="p1" data-product-name="black soul t shirt" data-price="399">
+            <div class="image-carousel-container">
+                <div class="image-carousel" data-product-id="p1">
+                    <img src="Person 2  Front.png" alt="Rja 1">
+                    <img src="Person 2 Back.png" alt="raj">
+                    <img src="20251112_142601.jpg" alt="raj">
+                </div>
+                <div class="carousel-nav">
+                    <button class="prev-btn" data-product-id="p1"><i class="fas fa-chevron-left"></i></button>
+                    <button class="next-btn" data-product-id="p1"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            
+            <h2 class="product-title">Cosmic Wave Tee</h2>
+            <p class="product-description">A stylish black tee with a vibrant, abstract cosmic print. Perfect for a cool, casual look.</p>
+            <div class="rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>4.9</span>
+            </div>
+            <p class="price">₹399</p>
+            <button class="order-button">Order Now</button>
+        </div>
+        
+        <div class="product-card" data-product-id="p2" data-product-name="dragon King t shirt " data-price="399">
+            <div class="image-carousel-container">
+                <div class="image-carousel" data-product-id="p2">
+                    <img src="Person 2  Front (1).png" alt="Line Art Tee 1">
+                    <img src="Person 2 Back (1).png" alt="Line Art Tee 2">
+                    <img src="20251112_142214.jpg" alt="Line Art Tee 3">
+                </div>
+                <div class="carousel-nav">
+                    <button class="prev-btn" data-product-id="p2"><i class="fas fa-chevron-left"></i></button>
+                    <button class="next-btn" data-product-id="p2"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            
+            <h2 class="product-title">Minimalist Line Art Tee</h2>
+            <p class="product-description">Premium white cotton tee featuring a clean, elegant single line art design on the chest.</p>
+            <div class="rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>4.9</span>
+            </div>
+            <p class="price">₹399</p>
+            <button class="order-button">Order Now</button>
+        </div>
+
+        <div class="product-card" data-product-id="p3" data-product-name="Batman black t shirt " data-price="399">
+            <div class="image-carousel-container">
+                <div class="image-carousel" data-product-id="p3">
+                    <img src="20251112_153800.jpg" alt="Geometric Tee 1">
+                    <img src="20251112_153932.jpg" alt="Geometric Tee 2">
+                    <img src="20251112_154243.jpg" alt="Geometric Tee 3">
+                </div>
+                <div class="carousel-nav">
+                    <button class="prev-btn" data-product-id="p3"><i class="fas fa-chevron-left"></i></button>
+                    <button class="next-btn" data-product-id="p3"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            
+            <h2 class="product-title">Geometric Purple Print Tee</h2>
+            <p class="product-description">A comfortable tee with striking geometric patterns in varying shades of purple and black.</p>
+            <div class="rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>4.9</span>
+            </div>
+            <p class="price">₹399</p>
+            <button class="order-button">Order Now</button>
+        </div>
+
+        <div class="product-card" data-product-id="p4" data-product-name="coming soon" data-price="399">
+            <div class="image-carousel-container">
+                <div class="image-carousel" data-product-id="p4">
+                    <img src="20251112_155341.png" alt="coming soon">
+                    <img src="20251112_155341.png" alt="coming soon">
+                    <img src="20251112_155341.png" alt="coming soon">
+                </div>
+                <div class="carousel-nav">
+                    <button class="prev-btn" data-product-id="p4"><i class="fas fa-chevron-left"></i></button>
+                    <button class="next-btn" data-product-id="p4"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            
+            <h2 class="product-title">Abstract Streetwear Tee</h2>
+            <p class="product-description">Loose fit t-shirt with bold, graffiti-inspired abstract graphics for an urban edge.</p>
+            <div class="rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>4.9</span>
+            </div>
+            <p class="price">₹399</p>
+            <button class="order-button">Order Now</button>
+        </div>
+
+        <div class="product-card" data-product-id="p5" data-product-name="coming soon" data-price="399">
+            <div class="image-carousel-container">
+                <div class="image-carousel" data-product-id="p5">
+                    <img src="20251112_155341.png" alt="coming soon">
+                    <img src="20251112_155341.png" alt="coming soon">
+                    <img src="20251112_155341.png" alt="coming soon">
+                </div>
+                <div class="carousel-nav">
+                    <button class="prev-btn" data-product-id="p5"><i class="fas fa-chevron-left"></i></button>
+                    <button class="next-btn" data-product-id="p5"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+            
+            <h2 class="product-title">Vintage Logo Tee</h2>
+            <p class="product-description">Classic fit t-shirt with a distressed Valcor logo print, offering a retro, timeless look.</p>
+            <div class="rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span>4.9</span>
+            </div>
+            <p class="price">₹399</p>
+            <button class="order-button">Order Now</button>
+        </div>
+        
+    </main>
+    
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="modal-heading">Order: Product Name</h2>
+            <form id="order-form">
+                
+                <div class="form-group">
+                    <label for="size">Size:</label>
+                    <select id="size" required>
+                        <option value="S">Small (S)</option>
+                        <option value="M" selected>Medium (M)</option>
+                        <option value="L">Large (L)</option>
+                        <option value="XL">Extra Large (XL)</option>
+                        <option value="XXL">XXL</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Quantity (1-5):</label>
+                    <select id="quantity" required>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+                
+                <div class="form-group total-price-display">
+                    <strong>Total Price:</strong> <span id="total-price">₹399</span>
+                </div>
+
+                <hr style="border-color: #333; margin: 20px 0;">
+
+                <div class="form-group">
+                    <label for="city">Delivery City:</label>
+                    <input type="text" id="city" value="Jaora (Only Jaora)" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="colony">Mohalla/Colony:</label>
+                    <input type="text" id="colony" placeholder="Example: Jawahar Marg, Station Road" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="landmark">Landmark (Aas paas ki jani mani jagah):</label>
+                    <input type="text" id="landmark" placeholder="Near XYZ School/Temple" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number:</label>
+                    <input type="tel" id="mobile" pattern="[0-9]{10}" placeholder="10 Digit Number" required>
+                </div>
+
+                <button type="submit" class="whatsapp-order-btn"><i class="fab fa-whatsapp"></i> Place Order on WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Valcor Clothing. All Rights Reserved.</p>
+        <a href="https://www.instagram.com/valcorclothesjaora?igsh=YmJzeW1zZTdxZHhr" target="_blank" class="instagram-footer-link">
+            <i class="fab fa-instagram"></i> Follow us on Instagram
+        </a>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Configuration ---
+            const WHATSAPP_NUMBER = '919630419167'; 
+            const PRICE_PER_TSHIRT = 399; 
+            const INSTAGRAM_LINK = "https://www.instagram.com/valcorclothesjaora?igsh=YmJzeW1zZTdxZHhr"; // Instagram link 
+            
+            // --- Product Data for Carousel Tracking (5 Products) ---
+            const products = [
+                { id: 'p1', index: 0, totalImages: 3 },
+                { id: 'p2', index: 0, totalImages: 3 },
+                { id: 'p3', index: 0, totalImages: 3 },
+                { id: 'p4', index: 0, totalImages: 3 },
+                { id: 'p5', index: 0, totalImages: 3 },
+            ];
+
+            // --- Product Carousel Functionality ---
+            function updateCarousel(productId, direction) {
+                const product = products.find(p => p.id === productId);
+                const carousel = document.querySelector(`.image-carousel[data-product-id="${productId}"]`);
+                
+                if (!product || !carousel) return;
+
+                // Circular movement logic
+                product.index = (product.index + direction + product.totalImages) % product.totalImages;
+                
+                // Set the transformation
+                const newTransform = -product.index * 100;
+                carousel.style.transform = `translateX(${newTransform}%)`;
+            }
+
+            // Attach event listeners to all carousel navigation buttons
+            document.querySelectorAll('.carousel-nav button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const productId = btn.getAttribute('data-product-id');
+                    const direction = btn.classList.contains('next-btn') ? 1 : -1;
+                    updateCarousel(productId, direction);
+                });
+            });
+
+            // --- Modal and Order Form Functionality ---
+            const modal = document.getElementById('order-modal');
+            const closeModalBtn = document.querySelector('.close-button');
+            const orderForm = document.getElementById('order-form');
+            const quantitySelect = document.getElementById('quantity');
+            const totalPriceSpan = document.getElementById('total-price');
+            const modalHeading = document.getElementById('modal-heading');
+            
+            let currentProductName = ""; 
+
+            // Open Modal
+            document.querySelectorAll('.order-button').forEach(button => {
+                button.addEventListener('click', () => {
+                    const card = button.closest('.product-card');
+                    currentProductName = card.getAttribute('data-product-name');
+                    
+                    // Set the modal heading and reset form values
+                    modalHeading.textContent = `Order: ${currentProductName}`;
+                    quantitySelect.value = "1";
+                    totalPriceSpan.textContent = `₹${PRICE_PER_TSHIRT}`;
+                    orderForm.reset(); // Reset other form fields too
+
+                    modal.style.display = 'block';
+                });
+            });
+
+            // Close Modal
+            closeModalBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // Auto Price Calculation
+            quantitySelect.addEventListener('change', () => {
+                const quantity = parseInt(quantitySelect.value);
+                const totalPrice = quantity * PRICE_PER_TSHIRT;
+                totalPriceSpan.textContent = `₹${totalPrice}`;
+            });
+
+            // --- WhatsApp Redirect (Main Logic) ---
+            orderForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Get all form data
+                const size = document.getElementById('size').value;
+                const quantity = quantitySelect.value;
+                const total = totalPriceSpan.textContent;
+                const colony = document.getElementById('colony').value.trim();
+                const landmark = document.getElementById('landmark').value.trim();
+                const mobile = document.getElementById('mobile').value.trim();
+                
+                // Formulate the WhatsApp Message
+                const message = 
+                    `*VALCOR CLOTHING - NEW ORDER*
+                    
+                    -----------------------------------
+                    
+                    *T-Shirt:* ${currentProductName}
+                    *Size:* ${size}
+                    *Quantity:* ${quantity}
+                    *Total Price:* ${total}
+                    
+                    -----------------------------------
+                    
+                    *DELIVERY DETAILS (Jaora Only)*
+                    *Mobile:* ${mobile}
+                    *Mohalla/Colony:* ${colony}
+                    *Landmark:* ${landmark}
+                    
+                    -----------------------------------
+                    
+                    _Please send this message to complete the order._`;
+
+                // Encode the message for a URL
+                const encodedMessage = encodeURIComponent(message);
+
+                // Create the WhatsApp URL
+                const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+
+                // Redirect to WhatsApp
+                window.open(whatsappURL, '_blank');
+                
+                // Close the modal after submitting
+                modal.style.display = 'none';
+            });
+
+            // --- Navigation Menu and Footer Links ---
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+
+            // Menu Toggle
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!menuToggle.contains(e.target) && !navLinks.contains(e.target)) {
+                    navLinks.classList.remove('active');
+                }
+            });
+
+            // Return Order Link WhatsApp
+            document.getElementById('return-order-btn').addEventListener('click', (e) => {
+                e.preventDefault(); 
+                const returnMsg = encodeURIComponent("Hello Valcor Clothing, I want to initiate a return/exchange for a recent order. Please provide details on how to proceed. My Mobile: ");
+                const returnURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${returnMsg}`;
+                window.open(returnURL, '_blank');
+            });
+            
+            // Set Instagram links dynamically (optional)
+            document.querySelectorAll('a[href="https://www.instagram.com/valcorclothesjaora?igsh=YmJzeW1zZTdxZHhr"]').forEach(link => {
+                link.href = INSTAGRAM_LINK;
+            });
+        });
+    </script>
+</body>
+</html>
